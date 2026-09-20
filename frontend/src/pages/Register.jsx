@@ -21,29 +21,29 @@ function Register() {
   };
 
   const handleRegister = async (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    if (formData.password !== formData.confirmPassword) {
-      alert("Passwords do not match");
-      return;
-    }
+  if (formData.password !== formData.confirmPassword) {
+    alert("Passwords do not match");
+    return;
+  }
 
-    try {
-      api.post("/auth/register", {
-  name: formData.name,
-  email: formData.email,
-  password: formData.password,
-  role: formData.role,
-});
+  try {
+    await api.post("/auth/register", {
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      password: formData.password,
+      role: formData.role,
+    });
 
-      alert("Registration successful");
-      navigate("/");
-    } catch (err) {
-       console.log(err); 
-      alert(err.response?.data?.message || "Registration failed");
-    }
-  };
-
+    alert("Registration successful");
+    navigate("/");
+  } catch (err) {
+    console.log(err);
+    alert(err.response?.data?.message || "Registration failed");
+  }
+};
   return (
     <>
       
