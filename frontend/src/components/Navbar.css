@@ -1,0 +1,93 @@
+/* ===== NAVBAR CONTAINER ===== */
+.navbar {
+  height: 60px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 25px;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* ===== LOGO ===== */
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #16a34a;
+  cursor: pointer;
+}
+
+/* ===== NAV LINKS ===== */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ===== LINK STYLE ===== */
+.nav-links a {
+  text-decoration: none;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+/* Hover effect */
+.nav-links a:hover {
+  color: #16a34a;
+}
+
+/* Active link (optional if you use NavLink) */
+.nav-links a.active {
+  color: #16a34a;
+  font-weight: 600;
+}
+
+/* ===== USER NAME ===== */
+.user-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #111827;
+  background: #f3f4f6;
+  padding: 6px 10px;
+  border-radius: 20px;
+}
+
+/* ===== LOGOUT BUTTON ===== */
+.logout-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background: #dc2626;
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 15px;
+  }
+
+  .nav-links {
+    gap: 10px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .user-name {
+    display: none; /* hide name on small screen */
+  }
+}

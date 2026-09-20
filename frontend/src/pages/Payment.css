@@ -1,0 +1,66 @@
+/* Container */
+.payment-container {
+  min-height: 100vh;
+  background: #f9fafb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.payment-text {
+  text-align: left;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.payment-text p {
+  margin: 4px 0;
+}
+.file-link {
+  color: #2563eb;
+  font-size: 13px;
+  text-decoration: underline;
+}
+/* Card */
+.payment-card {
+  width: 350px;
+  background: white;
+  padding: 32px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+/* Title */
+.payment-title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #16a34a;
+  margin-bottom: 16px;
+}
+
+/* Text */
+
+
+/* Button */
+.payment-btn {
+  width: 100%;
+  background: #16a34a;
+  color: white;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+.payment-btn:hover {
+  background: #15803d;
+}
+
+/* Footer */
+.payment-footer {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 15px;
+}

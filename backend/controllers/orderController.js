@@ -1,68 +1,102 @@
 const Order = require("../models/Order");
+const User = require("../models/User");
 
-// USER → CREATE ORDER
+// ================= CREATE ORDER =================
 exports.createOrder = async (req, res) => {
   try {
     const {
+      shop,
       shopName,
       copies,
       printType,
       sides,
+      paperSize,
       pages,
       price,
     } = req.body;
 
-    const pickupCode = Math.floor(100000 + Math.random() * 900000).toString();
+    // 🔐 generate pickup code
+    const pickupCode = Math.floor(100000 + Math.random() * 900000);
 
-    const order = await Order.create({
+    // ✅ get file from multer
+    const fileName = req.file?.filename || "No file";
+    const originalName = req.file?.originalname || "No file";
+
+    // (optional) verify shop exists
+    const shopUser = await User.findById(shop);
+    if (!shopUser) {
+      return res.status(404).json({ message: "Shop not found" });
+    }
+
+    const order = new Order({
       user: req.user.id,
-      shopName,
+      shop,
+shopName:
+  shopName ||
+  shopUser?.shopName ||
+  shopUser?.name ||
+  "Unknown Shop",
+      fileName,
+      originalName,
       copies,
       printType,
       sides,
+      paperSize,
       pages,
       price,
       pickupCode,
     });
 
+    await order.save();
+
     res.status(201).json(order);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Order creation failed" });
   }
 };
 
-// USER → GET OWN ORDERS
+// ================= USER → GET OWN ORDERS =================
 exports.getUserOrders = async (req, res) => {
   try {
-    const orders = await Order.find({ user: req.user.id }).sort("-createdAt");
+    const orders = await Order.find({ user: req.user.id }) .populate("user", "name"); Y.sort("-createdAt");
     res.json(orders);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
 };
 
-// WORKER → GET ALL ORDERS
+// ================= WORKER → GET OWN ORDERS =================
 exports.getAllOrders = async (req, res) => {
   try {
-    const orders = await Order.find().sort("-createdAt");
+    const orders = await Order.find({
+      shop: req.user.id,
+    }).sort("-createdAt");
+
     res.json(orders);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
+  } catch (err) {
+    res.status(500).json({ message: "Failed to fetch orders" });
   }
 };
 
-// WORKER → UPDATE STATUS
+// ================= WORKER → UPDATE STATUS =================
 exports.updateOrderStatus = async (req, res) => {
   try {
     const { status } = req.body;
 
-    const order = await Order.findById(req.params.id);
+    const order = await Order.findByIdAndUpdate(
+      req.params.id,
+      { status },
+      { new: true } // ✅ VERY IMPORTANT
+    );
+
     if (!order) {
       return res.status(404).json({ message: "Order not found" });
     }
 
-    order.status = status;
-    await order.save();
+    // 🔥 socket emit AFTER update
+    const io = req.app.get("io");
+    io.emit("orderUpdated", order);
 
     res.json(order);
   } catch (error) {
@@ -70,7 +104,7 @@ exports.updateOrderStatus = async (req, res) => {
   }
 };
 
-// USER → GET ORDER BY ID
+// ================= GET ORDER BY ID =================
 exports.getOrderById = async (req, res) => {
   try {
     const order = await Order.findById(req.params.id);
@@ -79,7 +113,6 @@ exports.getOrderById = async (req, res) => {
       return res.status(404).json({ message: "Order not found" });
     }
 
-    // Allow only owner or worker
     if (
       order.user.toString() !== req.user.id &&
       req.user.role !== "worker"
@@ -92,7 +125,8 @@ exports.getOrderById = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
-// WORKER → VERIFY PICKUP CODE & COMPLETE ORDER
+
+// ================= VERIFY PICKUP CODE =================
 exports.verifyPickupCode = async (req, res) => {
   try {
     const { code } = req.body;

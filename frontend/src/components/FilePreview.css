@@ -1,0 +1,34 @@
+.preview-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.preview-box {
+  width: 70%;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  background: #f3f4f6;
+}
+
+.preview-content {
+  padding: 10px;
+}
+
+.preview-content img {
+  width: 100%;
+}

@@ -10,7 +10,7 @@ PrintEase is a smart printing platform designed to reduce waiting time at printi
 - Role-based access (User & Shop Owner)
 
 ## 🛠️ Tech Stack
-- Backend: Python, Flask
+- Backend: 
 - Frontend: HTML, CSS, JavaScript
 - Database: MongoDB
 

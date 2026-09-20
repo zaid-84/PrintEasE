@@ -1,0 +1,97 @@
+.home-container {
+  padding: 30px;
+  background: #f9fafb;
+  min-height: 100vh;
+}
+
+.home-title {
+  font-size: 24px;
+  color: #16a34a;
+  margin-bottom: 20px;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+.home-left,
+.home-right {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.upload-box {
+  border: 2px dashed #ccc;
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.form-grid input,
+.form-grid select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.page-section {
+  margin-top: 15px;
+}
+
+.radio-group {
+  display: flex;
+  gap: 20px;
+}
+
+.shop-card {
+  padding: 10px;
+  border: 1px solid #ccc;
+  margin-top: 10px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.shop-card.active {
+  border-color: #16a34a;
+  background: #ecfdf5;
+}
+
+.price-box {
+  margin-top: 15px;
+  padding: 10px;
+  background: #f3f4f6;
+  display: flex;
+  justify-content: space-between;
+}
+
+.payment-btn {
+  margin-top: 15px;
+  padding: 10px;
+  width: 100%;
+  background: #16a34a;
+  color: white;
+  border: none;
+  border-radius: 6px;
+}
+
+.payment-btn:disabled {
+  background: gray;
+}
+
+.track-btn {
+  margin-top: 10px;
+  color: #16a34a;
+  background: none;
+  border: none;
+  cursor: pointer;
+}

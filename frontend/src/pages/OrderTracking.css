@@ -1,0 +1,99 @@
+/* Container */
+.tracking-container {
+  min-height: 100vh;
+  background: #f9fafb;
+  display: flex;
+  justify-content: center;
+  padding: 30px;
+}
+
+/* Card */
+.tracking-card {
+  width: 100%;
+  max-width: 400px;
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+/* Title */
+.tracking-title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #16a34a;
+  margin-bottom: 16px;
+}
+
+/* Details */
+.tracking-details {
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Status row */
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Status badge base */
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Dynamic status colors */
+.status-badge.pending {
+  background: #fef9c3;
+  color: #a16207;
+}
+
+.status-badge.printing {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.status-badge.ready {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.status-badge.completed {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+/* Pickup box */
+.pickup-box {
+  margin-top: 20px;
+  padding: 15px;
+  background: #ecfdf5;
+  border: 1px solid #bbf7d0;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.pickup-box p {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.pickup-box h3 {
+  font-size: 22px;
+  color: #15803d;
+  margin-top: 5px;
+}
+
+/* Completed text */
+.completed-text {
+  margin-top: 20px;
+  text-align: center;
+  color: #15803d;
+  font-weight: 500;
+}
